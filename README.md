@@ -33,10 +33,10 @@ src/              Build pipeline and source files
   css/            Stylesheets (tokens, base, layout, components, pages, print)
   js/             Client-side JS (plain ES modules, no bundler)
   assets/         Favicons, fonts, blog images and the CampSnap clip; only referenced files reach public/
-scripts/          contrast.js, lighthouse.js, serve.js and make-icons.sh (measurement and icon generation, not part of the site)
+scripts/          contrast.js, lighthouse.js, serve.js and smoke.sh (measurement and checks, not part of the site)
 test/             Unit tests (node --test)
 data/             Site content: JSON for the home page, projects, /now, /uses and the colophon; blog posts as Markdown
-raw/              Source design files (Illustrator, tracked via LFS)
+raw/              CampSnap artwork (campsnap.svg/png) and SocialButtons.ai (LFS). The logo lives in codesthings-resources logo/; its partial, favicon and rasters are vendored by `make sync-resources`, including src/templates/sections/logo.ejs
 public/           Build output (gitignored)
 ```
 

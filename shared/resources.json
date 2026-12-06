@@ -1,9 +1,29 @@
 {
-  "resources": "405cb7e3c659cd4c20a0a774cda5635a1a071a22",
+  "resources": "c108269ef4b035f9bbea24810b2c6734f7db9994",
   "files": [
     {
       "from": "icons/svg",
       "to": "shared/icons"
+    },
+    {
+      "from": "logo/logo.ejs",
+      "to": "src/templates/sections/logo.ejs"
+    },
+    {
+      "from": "logo/svg/favicon.svg",
+      "to": "src/assets/favicon.svg"
+    },
+    {
+      "from": "logo/_dist/favicon.ico",
+      "to": "src/assets/favicon.ico"
+    },
+    {
+      "from": "logo/_dist/apple-touch-icon.png",
+      "to": "src/assets/apple-touch-icon.png"
+    },
+    {
+      "from": "logo/_dist/og-logo.png",
+      "to": "src/assets/og-logo.png"
     }
   ]
 }
