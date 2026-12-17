@@ -33,7 +33,7 @@ src/              Build pipeline and source files
   css/            Stylesheets (tokens, base, layout, components, pages, print)
   js/             Client-side JS (plain ES modules, no bundler)
   assets/         Favicons, fonts, blog images and the CampSnap clip; only referenced files reach public/
-scripts/          contrast.js, lighthouse.js, serve.js and smoke.sh (measurement and checks, not part of the site)
+scripts/          contrast.js, lighthouse.js, serve.js, smoke.sh and stats.sh (measurement, checks and the live numbers, not part of the site)
 test/             Unit tests (node --test)
 data/             Site content: JSON for the home page, projects, /now, /uses and the colophon; blog posts as Markdown
 raw/              CampSnap artwork (campsnap.svg/png) and SocialButtons.ai (LFS). The logo lives in codesthings-resources logo/; its partial, favicon and rasters are vendored by `make sync-resources`, including src/templates/sections/logo.ejs
@@ -51,6 +51,11 @@ Add `data/blog/YYYY-MM-DD-slug.md`. The file name gives the slug and the date, t
 | `make build` | Build via Docker                          |
 | `make dev`   | Local development: watch + serve (Docker) |
 | `make clean` | Remove build output, stop containers      |
+| `make stats` | Refresh the live numbers in `data/`       |
+
+## Live numbers
+
+`npm run stats` (or `make stats`) reads the MakerWorld download total and the Dome canopy's rating from MakerWorld's public JSON and writes them into `data/`. Commit the result. Counts are rounded down with a plus sign: tens below 100, hundreds below 10,000, thousands above that, so 1,234 shows as 1,200+. `-n` previews without writing. The build reads only the committed files, so it never depends on MakerWorld being up. If MakerWorld refuses the script, give the figures by hand: `npm run stats -- --downloads 1234 --rating 4.9,10`.
 
 ## Deployment
 

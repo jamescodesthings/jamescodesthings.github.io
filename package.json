@@ -12,7 +12,8 @@
     "format:check": "npm run format -- --check",
     "format:fix": "npm run format -- --write",
     "contrast": "node scripts/contrast.js",
-    "lighthouse": "node scripts/lighthouse.js"
+    "lighthouse": "node scripts/lighthouse.js",
+    "stats": "scripts/stats.sh"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",

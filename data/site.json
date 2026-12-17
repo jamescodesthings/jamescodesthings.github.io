@@ -7,9 +7,10 @@
   "timeZone": "Europe/London",
   "proof": [
     {
-      "value": "800+",
+      "id": "makerworld-downloads",
+      "value": "1,000+",
       "label": "Makerworld downloads",
-      "source": "cv/data/sidebar.json, outside.items 3D design & FPV"
+      "source": "MakerWorld, every published model's downloads added up; refresh with npm run stats"
     },
     {
       "value": "Worldwide",
