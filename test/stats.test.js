@@ -7,7 +7,7 @@ import { tidyFloor, downloadsFrom, ratingFrom, replaceValue, refresh, UsageError
 
 // Nothing here touches the network: refresh() only ever gets the stub fetch below.
 const repo = resolve(import.meta.dirname, '..');
-const published = { total: 2, hits: [{ downloadCount: 1200 }, { downloadCount: 34 }] };
+const profile = { handle: 'jamescodesthing', downloadCount: 1234 };
 const design = {
   instances: [
     { ratingScoreTotal: 49, ratingCount: 10 },
@@ -17,7 +17,7 @@ const design = {
 const stub =
   (over = {}) =>
   async url => {
-    const body = url.includes('/published/') ? (over.published ?? published) : (over.design ?? design);
+    const body = url.includes('/user/profile/') ? (over.profile ?? profile) : (over.design ?? design);
     return { ok: !over.status, status: over.status ?? 200, json: async () => body };
   };
 
@@ -52,14 +52,14 @@ test('tidyFloor refuses anything that is not a positive whole number', () => {
   for (const bad of [0, -1, 1.5, NaN, undefined, null, '12']) assert.throws(() => tidyFloor(bad), /positive whole/);
 });
 
-test('downloads are summed over the published models', () => {
-  assert.equal(downloadsFrom(published), 1234);
+test("downloads are the profile's own total", () => {
+  assert.equal(downloadsFrom(profile), 1234);
 });
 
-test('downloads refuse a partial or malformed list', () => {
-  assert.throws(() => downloadsFrom({ total: 60, hits: published.hits }), /2 of 60/);
-  assert.throws(() => downloadsFrom({ total: 1, hits: [{}] }), /downloadCount/);
-  assert.throws(() => downloadsFrom({}), /models/);
+test('downloads refuse a missing total or another profile', () => {
+  assert.throws(() => downloadsFrom({ handle: 'jamescodesthing' }), /downloadCount/);
+  assert.throws(() => downloadsFrom({ handle: 'someone-else', downloadCount: 5 }), /someone-else/);
+  assert.throws(() => downloadsFrom({}), /profile/);
 });
 
 test('rating is the average over every print profile, rounded down to one decimal', () => {

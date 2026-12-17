@@ -4,7 +4,7 @@
 #   -n  show the new figures, write nothing   -d, -r  use these figures and fetch nothing
 #   -h  this help   -v  show the raw counts and where they came from   -q  only failures   --plain  no colour
 # Exit 0 ok, 1 a source failed (nothing is written), 2 bad flag or figure.
-# Refreshes the site's live numbers from MakerWorld's public JSON: total model downloads in
+# Refreshes the site's live numbers from MakerWorld's public JSON: the profile's download total in
 # data/site.json and the Dome canopy's rating in data/projects/dome-whoop-canopy.json. Counts are
 # rounded down with a plus sign (1,234 becomes 1,200+); the rule is tidyFloor in scripts/stats.js.
 # Run by hand with `npm run stats` or `make stats`, then commit the change. The build never fetches.

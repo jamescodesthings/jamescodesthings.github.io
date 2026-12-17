@@ -55,7 +55,7 @@ Add `data/blog/YYYY-MM-DD-slug.md`. The file name gives the slug and the date, t
 
 ## Live numbers
 
-`npm run stats` (or `make stats`) reads the MakerWorld download total and the Dome canopy's rating from MakerWorld's public JSON and writes them into `data/`. Commit the result. Counts are rounded down with a plus sign: tens below 100, hundreds below 10,000, thousands above that, so 1,234 shows as 1,200+. `-n` previews without writing. The build reads only the committed files, so it never depends on MakerWorld being up. If MakerWorld refuses the script, give the figures by hand: `npm run stats -- --downloads 1234 --rating 4.9,10`.
+`npm run stats` (or `make stats`) reads the MakerWorld profile's download total and the Dome canopy's rating from MakerWorld's public JSON and writes them into `data/`. Commit the result. Counts are rounded down with a plus sign: tens below 100, hundreds below 10,000, thousands above that, so 1,234 shows as 1,200+. `-n` previews without writing. The build reads only the committed files, so it never depends on MakerWorld being up. If MakerWorld refuses the script, give the figures by hand: `npm run stats -- --downloads 1234 --rating 4.9,10`.
 
 ## Deployment
 

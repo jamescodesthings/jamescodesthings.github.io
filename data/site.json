@@ -8,9 +8,9 @@
   "proof": [
     {
       "id": "makerworld-downloads",
-      "value": "1,000+",
+      "value": "2,200+",
       "label": "Makerworld downloads",
-      "source": "MakerWorld, every published model's downloads added up; refresh with npm run stats"
+      "source": "MakerWorld, the profile's own download total; refresh with npm run stats"
     },
     {
       "value": "Worldwide",

@@ -7,10 +7,10 @@ import { parseArgs } from 'node:util';
 
 // makerworld.com puts scripts behind a bot check. This is the API host, which answers the same JSON
 // to a plain request with no login. If it starts refusing too, pass the figures by hand.
-const API = 'https://api.bambulab.com/v1/design-service';
-const USER_ID = 1274619931; // @jamescodesthing
+const API = 'https://api.bambulab.com/v1';
+const USER_ID = 1274619931;
+const HANDLE = 'jamescodesthing';
 const DOME_ID = 1244940; // The Dome Air65 & Air75 Canopy Mk. 2
-const MAX_MODELS = 100;
 
 // The one flooring rule. Always rounds down, so the plus sign is always true:
 //   1 to 9            exact, no plus    7 -> 7
@@ -24,14 +24,12 @@ export function tidyFloor(n) {
   return `${(Math.floor(n / step) * step).toLocaleString('en-GB')}+`;
 }
 
-// Model downloads only. The profile's own downloadCount is higher because it also adds print profile downloads.
-export function downloadsFrom(list) {
-  if (!Array.isArray(list?.hits)) throw new Error('MakerWorld sent no list of models');
-  if (list.hits.length !== list.total) throw new Error(`MakerWorld sent ${list.hits.length} of ${list.total} models`);
-  return list.hits.reduce((sum, model) => {
-    if (!Number.isInteger(model.downloadCount)) throw new Error('a MakerWorld model has no downloadCount');
-    return sum + model.downloadCount;
-  }, 0);
+// The profile's own total, as MakerWorld counts it. It is about twice the models' downloadCounts added up:
+// print profile and raw model file downloads, which MakerWorld reports separately, account for nearly all the rest.
+export function downloadsFrom(profile) {
+  if (profile?.handle !== HANDLE) throw new Error(`MakerWorld sent the profile of ${profile?.handle}, not ${HANDLE}`);
+  if (!Number.isInteger(profile.downloadCount)) throw new Error('the MakerWorld profile has no downloadCount');
+  return profile.downloadCount;
 }
 
 // Star ratings live on a model's print profiles. commentCount is a different number: it counts replies too.
@@ -60,7 +58,7 @@ const STATS = [
     key: 'downloads',
     name: 'MakerWorld downloads',
     file: 'data/site.json',
-    url: `${API}/published/${USER_ID}/design?limit=${MAX_MODELS}&offset=0`,
+    url: `${API}/design-user-service/user/profile/${USER_ID}`,
     current: site => site.proof.find(item => item.id === 'makerworld-downloads').value,
     fetched: downloadsFrom,
     typed(text) {
@@ -74,7 +72,7 @@ const STATS = [
     key: 'rating',
     name: 'Dome canopy rating',
     file: 'data/projects/dome-whoop-canopy.json',
-    url: `${API}/design/${DOME_ID}`,
+    url: `${API}/design-service/design/${DOME_ID}`,
     current: project => project.stat,
     fetched: ratingFrom,
     typed(text) {
