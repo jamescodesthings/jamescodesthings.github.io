@@ -337,12 +337,50 @@ on &lt;a href=&quot;https://www.printables.com/model/1399739-picocalc-zero-mod-c
     <link href="https://codesthings.com/blog/2026-03-30-how-this-site-works.html"/>
     <id>https://codesthings.com/blog/2026-03-30-how-this-site-works.html</id>
     <updated>2026-03-30T00:00:00Z</updated>
-    <summary>The whole site is about 3000 lines of JavaScript and a folder of JSON. Here&apos;s how it works, and why there&apos;s no framework.</summary>
-    <content type="html">&lt;p&gt;This is how codesthings.com is built, from data files to deployed website. It is a small Node program that reads JSON and Markdown, fills in EJS templates, and writes plain HTML into a folder.&lt;/p&gt;
+    <summary>One domain, a handful of small repositories and no framework. Here&apos;s how codesthings.com is built, checked and kept in step.</summary>
+    <content type="html">&lt;p&gt;When I first wrote this post in March, it covered one site with a CV next door. Since then I&apos;ve redesigned the site, given the CV the same day and night, and rebuilt the CampSnap pages to match. By the end of that I was copying the same logo and icons between folders by hand.&lt;/p&gt;
+&lt;p&gt;So I gave the shared pieces a home of their own, and worked out how to keep everything in step.&lt;/p&gt;
+&lt;p&gt;The code for this site is still small: about 3,600 lines of JavaScript, a folder of JSON, and no framework. This is how it all fits together.&lt;/p&gt;
+&lt;div class=&quot;heading-wrap&quot;&gt;
+&lt;h2 id=&quot;the-repositories&quot;&gt;The repositories&lt;/h2&gt;
+&lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#the-repositories&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: The repositories&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Everything you see on codesthings.com comes from one of these.&lt;/p&gt;
+&lt;div class=&quot;table-wrap&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Table&quot;&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Repository&lt;/th&gt;
+&lt;th&gt;What it holds&lt;/th&gt;
+&lt;th&gt;Where it goes&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href=&quot;https://github.com/jamescodesthings/jamescodesthings.github.io&quot; rel=&quot;noopener&quot;&gt;jamescodesthings.github.io&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;This site&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;https://codesthings.com/&quot;&gt;codesthings.com&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href=&quot;https://github.com/jamescodesthings/cv&quot; rel=&quot;noopener&quot;&gt;cv&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;My CV, as a page and a set of PDFs&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;https://codesthings.com/cv&quot;&gt;codesthings.com/cv&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href=&quot;https://github.com/jamescodesthings/campsnap&quot; rel=&quot;noopener&quot;&gt;campsnap&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;The finished CampSnap filter site&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;https://codesthings.com/campsnap&quot;&gt;codesthings.com/campsnap&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href=&quot;https://github.com/jamescodesthings/codesthings-resources&quot; rel=&quot;noopener&quot;&gt;codesthings-resources&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;The logo, the icons and the brand notes&lt;/td&gt;
+&lt;td&gt;Copied into the sites&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;There&apos;s also a private one that builds the filter packs, and a small parent repository that holds the others as git submodules, so I can work on all of them from one folder. Each site keeps its own history and deploys on its own.&lt;/p&gt;
 &lt;div class=&quot;heading-wrap&quot;&gt;
 &lt;h2 id=&quot;the-shape-of-it&quot;&gt;The shape of it&lt;/h2&gt;
 &lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#the-shape-of-it&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: The shape of it&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The pattern is &lt;strong&gt;data in, pipeline, files out&lt;/strong&gt;, borrowed from my &lt;a href=&quot;https://github.com/jamescodesthings/campsnap-filters&quot; rel=&quot;noopener&quot;&gt;campsnap-filters&lt;/a&gt; project. Nothing runs on a server and no page content is rendered in the browser. The pages are finished HTML before anyone asks for them.&lt;/p&gt;
+&lt;p&gt;The pattern is &lt;strong&gt;data in, pipeline, files out&lt;/strong&gt;, borrowed from the tool I wrote to build my &lt;a href=&quot;https://codesthings.com/campsnap&quot;&gt;CampSnap filters&lt;/a&gt;. Nothing runs on a server and no page content is rendered in the browser. The pages are finished HTML before anyone asks for them.&lt;/p&gt;
 &lt;div class=&quot;heading-wrap&quot;&gt;
 &lt;h3 id=&quot;data&quot;&gt;Data&lt;/h3&gt;
 &lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#data&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: Data&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
@@ -366,6 +404,8 @@ on &lt;a href=&quot;https://www.printables.com/model/1399739-picocalc-zero-mod-c
 &lt;li&gt;&lt;code&gt;reading.js&lt;/code&gt; works out the reading time.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;images.js&lt;/code&gt; is the image pipeline.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;css.js&lt;/code&gt; bundles the stylesheets with Lightning CSS.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;og.js&lt;/code&gt; draws the share card for each page.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;feeds.js&lt;/code&gt; writes the Atom feed and the sitemap.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;buildstamp.js&lt;/code&gt; reads the git commit for the version in the footer.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Templates are EJS files in &lt;code&gt;src/templates/&lt;/code&gt;, and every page is built from the same header, footer and head partials.&lt;/p&gt;
@@ -380,20 +420,47 @@ on &lt;a href=&quot;https://www.printables.com/model/1399739-picocalc-zero-mod-c
 &lt;div class=&quot;heading-wrap&quot;&gt;
 &lt;h3 id=&quot;tests&quot;&gt;Tests&lt;/h3&gt;
 &lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#tests&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: Tests&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The pure parts have unit tests that run with &lt;code&gt;node --test&lt;/code&gt;: front matter, validation, the build stamp, the image pipeline, the Markdown renderer, reading time and the theme and floating-button scripts. &lt;code&gt;npm test&lt;/code&gt; runs them all.&lt;/p&gt;
+&lt;p&gt;The logic has unit tests that run with &lt;code&gt;node --test&lt;/code&gt;: front matter, validation, the image pipeline, the Markdown renderer, share cards, feeds and the browser scripts that hold some state, such as the theme switch. &lt;code&gt;npm test&lt;/code&gt; runs them all. &lt;code&gt;npm run contrast&lt;/code&gt; checks the colour pairs in the theme, by day and by night, so a new shade can&apos;t quietly make the text hard to read.&lt;/p&gt;
+&lt;div class=&quot;heading-wrap&quot;&gt;
+&lt;h3 id=&quot;numbers-that-go-stale&quot;&gt;Numbers that go stale&lt;/h3&gt;
+&lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#numbers-that-go-stale&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: Numbers that go stale&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;The home page says how many times my models have been downloaded from MakerWorld. That number used to be typed in by hand, and it fell a long way behind.&lt;/p&gt;
+&lt;p&gt;Now &lt;code&gt;npm run stats&lt;/code&gt; asks MakerWorld for the current figures, rounds them down and writes them into &lt;code&gt;data/&lt;/code&gt;. I read the change and commit it. The build never fetches anything itself, so somebody else&apos;s server having a bad day can&apos;t break mine.&lt;/p&gt;
 &lt;div class=&quot;heading-wrap&quot;&gt;
 &lt;h2 id=&quot;the-cv-is-a-separate-site&quot;&gt;The CV is a separate site&lt;/h2&gt;
 &lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#the-cv-is-a-separate-site&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: The CV is a separate site&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;My CV lives in its own repository, built the same way: JSON in &lt;code&gt;data/&lt;/code&gt; (experience, skills, education, projects and the cover letter), EJS templates, and a small Node build. It has two runtime dependencies, &lt;code&gt;ejs&lt;/code&gt; and &lt;code&gt;debug&lt;/code&gt;. It builds an HTML page and also a set of PDFs, which it makes by sending the page to a &lt;a href=&quot;https://gotenberg.dev/&quot; rel=&quot;noopener&quot;&gt;Gotenberg&lt;/a&gt; container that turns HTML into PDF. This site links to it at &lt;code&gt;/cv/&lt;/code&gt;, and both repositories publish to the same domain.&lt;/p&gt;
+&lt;p&gt;My CV lives in its own repository, built the same way: JSON in &lt;code&gt;data/&lt;/code&gt;, EJS templates, and a small Node build with two runtime dependencies, &lt;code&gt;ejs&lt;/code&gt; and &lt;code&gt;debug&lt;/code&gt;. It builds an HTML page and six PDFs, which it makes by sending the page to a &lt;a href=&quot;https://gotenberg.dev/&quot; rel=&quot;noopener&quot;&gt;Gotenberg&lt;/a&gt; container that turns HTML into PDF. Each version of the CV has a page limit, and the build fails if it runs over.&lt;/p&gt;
 &lt;p&gt;I split them because the CV changes for different reasons. It gets edited when I change jobs or apply for one, and this site gets edited when I write or make something.&lt;/p&gt;
+&lt;div class=&quot;heading-wrap&quot;&gt;
+&lt;h2 id=&quot;campsnap-is-two-repositories&quot;&gt;CampSnap is two repositories&lt;/h2&gt;
+&lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#campsnap-is-two-repositories&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: CampSnap is two repositories&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;One repository, which is private, holds the tools: it builds each filter pack, the PDF guide that goes with it and the web page. The other is public and holds only what came out the far end.&lt;/p&gt;
+&lt;p&gt;That second repository has no build at all. GitHub Pages serves it exactly as it is.&lt;/p&gt;
+&lt;div class=&quot;heading-wrap&quot;&gt;
+&lt;h2 id=&quot;sharing-a-logo-without-sharing-a-build&quot;&gt;Sharing a logo without sharing a build&lt;/h2&gt;
+&lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#sharing-a-logo-without-sharing-a-build&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: Sharing a logo without sharing a build&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;The logo and the icons live in &lt;code&gt;codesthings-resources&lt;/code&gt;. Each site has a short list of the files it wants, and &lt;code&gt;make sync-resources&lt;/code&gt; copies them in and writes down which commit they came from.&lt;/p&gt;
+&lt;p&gt;The copies are committed, so every site still builds on its own with nothing else checked out. A site picks up a new icon when I run the sync and not before, which means I can change the logo without wondering what I&apos;ve just broken three folders away.&lt;/p&gt;
+&lt;p&gt;The theme hasn&apos;t made that move yet. The CampSnap site still takes its colours and fonts from this one by hand.&lt;/p&gt;
 &lt;div class=&quot;heading-wrap&quot;&gt;
 &lt;h2 id=&quot;deploying&quot;&gt;Deploying&lt;/h2&gt;
 &lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#deploying&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: Deploying&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;A push to &lt;code&gt;main&lt;/code&gt; runs &lt;code&gt;.github/workflows/deploy.yml&lt;/code&gt;. It runs &lt;code&gt;make build&lt;/code&gt;, which runs the same Node build inside a &lt;code&gt;node:24-alpine&lt;/code&gt; container, and publishes the &lt;code&gt;public/&lt;/code&gt; folder to the &lt;code&gt;pages&lt;/code&gt; branch. GitHub Pages serves that branch at codesthings.com. There is no server to look after.&lt;/p&gt;
+&lt;p&gt;I work on a branch for anything bigger than a typo. Every push, on any branch, runs the same two checks in GitHub Actions:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Build.&lt;/strong&gt; &lt;code&gt;make build&lt;/code&gt; runs the Node build inside a &lt;code&gt;node:24-alpine&lt;/code&gt; container.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lighthouse.&lt;/strong&gt; The built site is served inside the job and measured on two pages, three times each. Accessibility, best practices and SEO have to score 100, and the layout can&apos;t shift as the page loads. A slow page gets a warning.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;If both pass and the branch is &lt;code&gt;main&lt;/code&gt;, a third job publishes the &lt;code&gt;public/&lt;/code&gt; folder to the &lt;code&gt;pages&lt;/code&gt; branch, and GitHub Pages serves it. On any other branch it stops there, and I find out what I broke before you do.&lt;/p&gt;
+&lt;div class=&quot;heading-wrap&quot;&gt;
+&lt;h2 id=&quot;the-morning-check&quot;&gt;The morning check&lt;/h2&gt;
+&lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#the-morning-check&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: The morning check&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A green build only says the site was fine when it left. Links rot, and other people&apos;s sites move.&lt;/p&gt;
+&lt;p&gt;So at 06:00 UTC every day a script visits the live sites. It opens the main pages, follows the links from the home page, the CV and the CampSnap page, and counts the pages in each CV PDF. If something&apos;s wrong, GitHub emails me. Most mornings it has nothing to say.&lt;/p&gt;
 &lt;div class=&quot;heading-wrap&quot;&gt;
 &lt;h2 id=&quot;why-no-framework&quot;&gt;Why no framework?&lt;/h2&gt;
 &lt;a class=&quot;heading-anchor&quot; href=&quot;https://codesthings.com/blog/2026-03-30-how-this-site-works.html#why-no-framework&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Link to section: Why no framework?&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The site is a handful of pages that change when I write something. A framework would add a build step, a dependency tree and a runtime for no visible gain, and this version is easier to read in an afternoon than to configure.&lt;/p&gt;
+&lt;p&gt;The site is a handful of pages that change when I write something. A framework would add a dependency tree and a runtime for no gain you&apos;d notice as a reader, and I can still read the whole of this one in an afternoon.&lt;/p&gt;
+&lt;p&gt;If you&apos;re building something similar, the &lt;a href=&quot;https://github.com/jamescodesthings/jamescodesthings.github.io&quot; rel=&quot;noopener&quot;&gt;code is all there to read&lt;/a&gt;. Come and have a look around.&lt;/p&gt;
 </content>
   </entry>
 </feed>

@@ -12,7 +12,7 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
     <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Personal Website - codesthings.com</title>
-<meta name="description" content="The whole site is about 3000 lines of JavaScript and a folder of JSON. Here&#39;s how it works, and why there&#39;s no framework." />
+<meta name="description" content="One domain, a handful of small repositories and no framework. Here&#39;s how codesthings.com is built, checked and kept in step." />
 <link rel="canonical" href="https://codesthings.com/blog/2026-03-30-how-this-site-works.html" />
 <meta name="color-scheme" content="dark light" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f4" />
@@ -21,7 +21,7 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="codesthings.com" />
 <meta property="og:title" content="Personal Website - codesthings.com" />
-<meta property="og:description" content="The whole site is about 3000 lines of JavaScript and a folder of JSON. Here&#39;s how it works, and why there&#39;s no framework." />
+<meta property="og:description" content="One domain, a handful of small repositories and no framework. Here&#39;s how codesthings.com is built, checked and kept in step." />
 <meta property="og:url" content="https://codesthings.com/blog/2026-03-30-how-this-site-works.html" />
 <meta property="article:published_time" content="2026-03-30" />
 <meta property="og:image" content="https://codesthings.com/og/blog-2026-03-30-how-this-site-works.png?v=5" />
@@ -30,7 +30,7 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
 <meta property="og:image:alt" content="Share card for Personal Website - codesthings.com" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Personal Website - codesthings.com" />
-<meta name="twitter:description" content="The whole site is about 3000 lines of JavaScript and a folder of JSON. Here&#39;s how it works, and why there&#39;s no framework." />
+<meta name="twitter:description" content="One domain, a handful of small repositories and no framework. Here&#39;s how codesthings.com is built, checked and kept in step." />
 <meta name="twitter:image" content="https://codesthings.com/og/blog-2026-03-30-how-this-site-works.png?v=5" />
 <meta name="twitter:image:alt" content="Share card for Personal Website - codesthings.com" />
 
@@ -226,11 +226,11 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
           <p class="post-meta">
             <time datetime="2026-03-30">30 March 2026</time>
             
-            <span>4 min read</span>
-            
+            <span>7 min read</span>
+            <span>Updated <time datetime="2027-01-01">1 January 2027</time></span>
           </p>
           <h1 class="post-title">Personal Website</h1>
-          <p class="post-summary">The whole site is about 3000 lines of JavaScript and a folder of JSON. Here&#39;s how it works, and why there&#39;s no framework.</p>
+          <p class="post-summary">One domain, a handful of small repositories and no framework. Here&#39;s how codesthings.com is built, checked and kept in step.</p>
           
           <ul class="post-tags" aria-label="Tags">
             <li>node</li><li>static site</li><li>meta</li>
@@ -242,18 +242,56 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
           
           <details class="toc toc--mobile">
             <summary>On this page</summary>
-            <nav aria-label="Table of contents"><ol><li><a href="#the-shape-of-it">The shape of it</a></li><li><ol><li><a href="#data">Data</a></li><li><a href="#the-build">The build</a></li><li><a href="#images">Images</a></li><li><a href="#styling-and-scripts">Styling and scripts</a></li><li><a href="#tests">Tests</a></li></ol></li><li><a href="#the-cv-is-a-separate-site">The CV is a separate site</a></li><li><a href="#deploying">Deploying</a></li><li><a href="#why-no-framework">Why no framework?</a></li></ol></nav>
+            <nav aria-label="Table of contents"><ol><li><a href="#the-repositories">The repositories</a></li><li><a href="#the-shape-of-it">The shape of it</a></li><li><ol><li><a href="#data">Data</a></li><li><a href="#the-build">The build</a></li><li><a href="#images">Images</a></li><li><a href="#styling-and-scripts">Styling and scripts</a></li><li><a href="#tests">Tests</a></li><li><a href="#numbers-that-go-stale">Numbers that go stale</a></li></ol></li><li><a href="#the-cv-is-a-separate-site">The CV is a separate site</a></li><li><a href="#campsnap-is-two-repositories">CampSnap is two repositories</a></li><li><a href="#sharing-a-logo-without-sharing-a-build">Sharing a logo without sharing a build</a></li><li><a href="#deploying">Deploying</a></li><li><a href="#the-morning-check">The morning check</a></li><li><a href="#why-no-framework">Why no framework?</a></li></ol></nav>
           </details>
           <nav class="toc toc--side" aria-label="Table of contents">
             <p class="toc__title" aria-hidden="true">On this page</p>
-            <ol><li><a href="#the-shape-of-it">The shape of it</a></li><li><ol><li><a href="#data">Data</a></li><li><a href="#the-build">The build</a></li><li><a href="#images">Images</a></li><li><a href="#styling-and-scripts">Styling and scripts</a></li><li><a href="#tests">Tests</a></li></ol></li><li><a href="#the-cv-is-a-separate-site">The CV is a separate site</a></li><li><a href="#deploying">Deploying</a></li><li><a href="#why-no-framework">Why no framework?</a></li></ol>
+            <ol><li><a href="#the-repositories">The repositories</a></li><li><a href="#the-shape-of-it">The shape of it</a></li><li><ol><li><a href="#data">Data</a></li><li><a href="#the-build">The build</a></li><li><a href="#images">Images</a></li><li><a href="#styling-and-scripts">Styling and scripts</a></li><li><a href="#tests">Tests</a></li><li><a href="#numbers-that-go-stale">Numbers that go stale</a></li></ol></li><li><a href="#the-cv-is-a-separate-site">The CV is a separate site</a></li><li><a href="#campsnap-is-two-repositories">CampSnap is two repositories</a></li><li><a href="#sharing-a-logo-without-sharing-a-build">Sharing a logo without sharing a build</a></li><li><a href="#deploying">Deploying</a></li><li><a href="#the-morning-check">The morning check</a></li><li><a href="#why-no-framework">Why no framework?</a></li></ol>
           </nav>
           
-          <article class="post-body"><p>This is how codesthings.com is built, from data files to deployed website. It is a small Node program that reads JSON and Markdown, fills in EJS templates, and writes plain HTML into a folder.</p>
+          <article class="post-body"><p>When I first wrote this post in March, it covered one site with a CV next door. Since then I've redesigned the site, given the CV the same day and night, and rebuilt the CampSnap pages to match. By the end of that I was copying the same logo and icons between folders by hand.</p>
+<p>So I gave the shared pieces a home of their own, and worked out how to keep everything in step.</p>
+<p>The code for this site is still small: about 3,600 lines of JavaScript, a folder of JSON, and no framework. This is how it all fits together.</p>
+<div class="heading-wrap">
+<h2 id="the-repositories">The repositories</h2>
+<a class="heading-anchor" href="#the-repositories"><span class="visually-hidden">Link to section: The repositories</span> <span aria-hidden="true">#</span></a></div>
+<p>Everything you see on codesthings.com comes from one of these.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>What it holds</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/jamescodesthings/jamescodesthings.github.io" rel="noopener">jamescodesthings.github.io</a></td>
+<td>This site</td>
+<td><a href="/">codesthings.com</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/jamescodesthings/cv" rel="noopener">cv</a></td>
+<td>My CV, as a page and a set of PDFs</td>
+<td><a href="/cv">codesthings.com/cv</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/jamescodesthings/campsnap" rel="noopener">campsnap</a></td>
+<td>The finished CampSnap filter site</td>
+<td><a href="/campsnap">codesthings.com/campsnap</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/jamescodesthings/codesthings-resources" rel="noopener">codesthings-resources</a></td>
+<td>The logo, the icons and the brand notes</td>
+<td>Copied into the sites</td>
+</tr>
+</tbody>
+</table></div>
+<p>There's also a private one that builds the filter packs, and a small parent repository that holds the others as git submodules, so I can work on all of them from one folder. Each site keeps its own history and deploys on its own.</p>
 <div class="heading-wrap">
 <h2 id="the-shape-of-it">The shape of it</h2>
 <a class="heading-anchor" href="#the-shape-of-it"><span class="visually-hidden">Link to section: The shape of it</span> <span aria-hidden="true">#</span></a></div>
-<p>The pattern is <strong>data in, pipeline, files out</strong>, borrowed from my <a href="https://github.com/jamescodesthings/campsnap-filters" rel="noopener">campsnap-filters</a> project. Nothing runs on a server and no page content is rendered in the browser. The pages are finished HTML before anyone asks for them.</p>
+<p>The pattern is <strong>data in, pipeline, files out</strong>, borrowed from the tool I wrote to build my <a href="/campsnap">CampSnap filters</a>. Nothing runs on a server and no page content is rendered in the browser. The pages are finished HTML before anyone asks for them.</p>
 <div class="heading-wrap">
 <h3 id="data">Data</h3>
 <a class="heading-anchor" href="#data"><span class="visually-hidden">Link to section: Data</span> <span aria-hidden="true">#</span></a></div>
@@ -277,6 +315,8 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
 <li><code>reading.js</code> works out the reading time.</li>
 <li><code>images.js</code> is the image pipeline.</li>
 <li><code>css.js</code> bundles the stylesheets with Lightning CSS.</li>
+<li><code>og.js</code> draws the share card for each page.</li>
+<li><code>feeds.js</code> writes the Atom feed and the sitemap.</li>
 <li><code>buildstamp.js</code> reads the git commit for the version in the footer.</li>
 </ul>
 <p>Templates are EJS files in <code>src/templates/</code>, and every page is built from the same header, footer and head partials.</p>
@@ -291,20 +331,47 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
 <div class="heading-wrap">
 <h3 id="tests">Tests</h3>
 <a class="heading-anchor" href="#tests"><span class="visually-hidden">Link to section: Tests</span> <span aria-hidden="true">#</span></a></div>
-<p>The pure parts have unit tests that run with <code>node --test</code>: front matter, validation, the build stamp, the image pipeline, the Markdown renderer, reading time and the theme and floating-button scripts. <code>npm test</code> runs them all.</p>
+<p>The logic has unit tests that run with <code>node --test</code>: front matter, validation, the image pipeline, the Markdown renderer, share cards, feeds and the browser scripts that hold some state, such as the theme switch. <code>npm test</code> runs them all. <code>npm run contrast</code> checks the colour pairs in the theme, by day and by night, so a new shade can't quietly make the text hard to read.</p>
+<div class="heading-wrap">
+<h3 id="numbers-that-go-stale">Numbers that go stale</h3>
+<a class="heading-anchor" href="#numbers-that-go-stale"><span class="visually-hidden">Link to section: Numbers that go stale</span> <span aria-hidden="true">#</span></a></div>
+<p>The home page says how many times my models have been downloaded from MakerWorld. That number used to be typed in by hand, and it fell a long way behind.</p>
+<p>Now <code>npm run stats</code> asks MakerWorld for the current figures, rounds them down and writes them into <code>data/</code>. I read the change and commit it. The build never fetches anything itself, so somebody else's server having a bad day can't break mine.</p>
 <div class="heading-wrap">
 <h2 id="the-cv-is-a-separate-site">The CV is a separate site</h2>
 <a class="heading-anchor" href="#the-cv-is-a-separate-site"><span class="visually-hidden">Link to section: The CV is a separate site</span> <span aria-hidden="true">#</span></a></div>
-<p>My CV lives in its own repository, built the same way: JSON in <code>data/</code> (experience, skills, education, projects and the cover letter), EJS templates, and a small Node build. It has two runtime dependencies, <code>ejs</code> and <code>debug</code>. It builds an HTML page and also a set of PDFs, which it makes by sending the page to a <a href="https://gotenberg.dev/" rel="noopener">Gotenberg</a> container that turns HTML into PDF. This site links to it at <code>/cv/</code>, and both repositories publish to the same domain.</p>
+<p>My CV lives in its own repository, built the same way: JSON in <code>data/</code>, EJS templates, and a small Node build with two runtime dependencies, <code>ejs</code> and <code>debug</code>. It builds an HTML page and six PDFs, which it makes by sending the page to a <a href="https://gotenberg.dev/" rel="noopener">Gotenberg</a> container that turns HTML into PDF. Each version of the CV has a page limit, and the build fails if it runs over.</p>
 <p>I split them because the CV changes for different reasons. It gets edited when I change jobs or apply for one, and this site gets edited when I write or make something.</p>
+<div class="heading-wrap">
+<h2 id="campsnap-is-two-repositories">CampSnap is two repositories</h2>
+<a class="heading-anchor" href="#campsnap-is-two-repositories"><span class="visually-hidden">Link to section: CampSnap is two repositories</span> <span aria-hidden="true">#</span></a></div>
+<p>One repository, which is private, holds the tools: it builds each filter pack, the PDF guide that goes with it and the web page. The other is public and holds only what came out the far end.</p>
+<p>That second repository has no build at all. GitHub Pages serves it exactly as it is.</p>
+<div class="heading-wrap">
+<h2 id="sharing-a-logo-without-sharing-a-build">Sharing a logo without sharing a build</h2>
+<a class="heading-anchor" href="#sharing-a-logo-without-sharing-a-build"><span class="visually-hidden">Link to section: Sharing a logo without sharing a build</span> <span aria-hidden="true">#</span></a></div>
+<p>The logo and the icons live in <code>codesthings-resources</code>. Each site has a short list of the files it wants, and <code>make sync-resources</code> copies them in and writes down which commit they came from.</p>
+<p>The copies are committed, so every site still builds on its own with nothing else checked out. A site picks up a new icon when I run the sync and not before, which means I can change the logo without wondering what I've just broken three folders away.</p>
+<p>The theme hasn't made that move yet. The CampSnap site still takes its colours and fonts from this one by hand.</p>
 <div class="heading-wrap">
 <h2 id="deploying">Deploying</h2>
 <a class="heading-anchor" href="#deploying"><span class="visually-hidden">Link to section: Deploying</span> <span aria-hidden="true">#</span></a></div>
-<p>A push to <code>main</code> runs <code>.github/workflows/deploy.yml</code>. It runs <code>make build</code>, which runs the same Node build inside a <code>node:24-alpine</code> container, and publishes the <code>public/</code> folder to the <code>pages</code> branch. GitHub Pages serves that branch at codesthings.com. There is no server to look after.</p>
+<p>I work on a branch for anything bigger than a typo. Every push, on any branch, runs the same two checks in GitHub Actions:</p>
+<ol>
+<li><strong>Build.</strong> <code>make build</code> runs the Node build inside a <code>node:24-alpine</code> container.</li>
+<li><strong>Lighthouse.</strong> The built site is served inside the job and measured on two pages, three times each. Accessibility, best practices and SEO have to score 100, and the layout can't shift as the page loads. A slow page gets a warning.</li>
+</ol>
+<p>If both pass and the branch is <code>main</code>, a third job publishes the <code>public/</code> folder to the <code>pages</code> branch, and GitHub Pages serves it. On any other branch it stops there, and I find out what I broke before you do.</p>
+<div class="heading-wrap">
+<h2 id="the-morning-check">The morning check</h2>
+<a class="heading-anchor" href="#the-morning-check"><span class="visually-hidden">Link to section: The morning check</span> <span aria-hidden="true">#</span></a></div>
+<p>A green build only says the site was fine when it left. Links rot, and other people's sites move.</p>
+<p>So at 06:00 UTC every day a script visits the live sites. It opens the main pages, follows the links from the home page, the CV and the CampSnap page, and counts the pages in each CV PDF. If something's wrong, GitHub emails me. Most mornings it has nothing to say.</p>
 <div class="heading-wrap">
 <h2 id="why-no-framework">Why no framework?</h2>
 <a class="heading-anchor" href="#why-no-framework"><span class="visually-hidden">Link to section: Why no framework?</span> <span aria-hidden="true">#</span></a></div>
-<p>The site is a handful of pages that change when I write something. A framework would add a build step, a dependency tree and a runtime for no visible gain, and this version is easier to read in an afternoon than to configure.</p>
+<p>The site is a handful of pages that change when I write something. A framework would add a dependency tree and a runtime for no gain you'd notice as a reader, and I can still read the whole of this one in an afternoon.</p>
+<p>If you're building something similar, the <a href="https://github.com/jamescodesthings/jamescodesthings.github.io" rel="noopener">code is all there to read</a>. Come and have a look around.</p>
 </article>
         </div>
         
@@ -422,7 +489,7 @@ Hi. You're reading the source, so we'd get on. The CV is at /cv and the code is 
     <p class="footer-meta">
       <span>&copy; 2027 James Macmillan</span>
       
-      <a href="https://github.com/jamescodesthings/jamescodesthings.github.io/commit/1d4a4b44c8ef4334a06bf4c71a0f11093f6d7ae9" rel="noopener">v1d4a4b4 &middot; built 1 Jan 2027</a>
+      <a href="https://github.com/jamescodesthings/jamescodesthings.github.io/commit/54aa3988ea5848fde2b7343ee5189df4f1578289" rel="noopener">v54aa398 &middot; built 1 Jan 2027</a>
       
     </p>
   </div>
