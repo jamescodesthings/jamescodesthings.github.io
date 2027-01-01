@@ -70,7 +70,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  width: 44px;
   height: 44px;
   padding: 0;
   color: var(--color-muted);
@@ -95,6 +95,7 @@
 
 @media (min-width: 768px) and (pointer: fine) {
   .settings-toggle {
+    width: 32px;
     height: 36px;
   }
 }

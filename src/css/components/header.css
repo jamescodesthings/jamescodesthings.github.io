@@ -55,7 +55,9 @@
 .site-menu > summary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-xs);
+  min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-sm);
   font-family: var(--font-mono);
@@ -136,6 +138,13 @@
 
   .site-menu__label {
     display: none;
+  }
+}
+
+/* At 320px three 44px targets and the logo fill the row. */
+@media (max-width: 339px) {
+  .site-header__inner {
+    gap: var(--space-xs);
   }
 }
 

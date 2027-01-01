@@ -3,8 +3,9 @@
   // the active state, fading, the phone pill and the close button.
 -%>
 <nav class="rail" id="section-rail" aria-label="Page sections" data-rail>
-  <button type="button" class="rail__toggle" data-rail-toggle aria-expanded="false" aria-controls="rail-list" aria-label="Open page sections">
-    <span class="rail__toggle-num" data-rail-current aria-hidden="true">01</span>
+  <button type="button" class="rail__toggle" data-rail-toggle aria-expanded="false" aria-controls="rail-list">
+    <span class="rail__toggle-num" data-rail-current>01</span>
+    <span class="visually-hidden">Page sections</span>
     <%- include('icon', { name: 'chevron', size: 16 }) %>
   </button>
   <div class="rail__panel" id="rail-list">

@@ -59,7 +59,7 @@
 .home-hero__tagline {
   margin-top: var(--space-md);
   font-family: var(--font-mono);
-  font-size: var(--text-small);
+  font-size: 1rem;
   text-transform: lowercase;
   color: var(--color-muted);
   text-wrap: balance;

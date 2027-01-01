@@ -10,7 +10,6 @@
   align-items: center;
   gap: var(--space-sm);
   margin-bottom: var(--space-lg);
-  scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
 
 .section-head__num {
@@ -25,7 +24,6 @@
 
 .section-head__title {
   font-size: var(--text-h1);
-  scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
 
 .section-lede {
