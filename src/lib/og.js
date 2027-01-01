@@ -9,7 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const fontDir = resolve(here, '../assets/fonts/og');
 
 // Bump when the card design changes, so cached PNGs are rebuilt.
-export const OG_VERSION = 4;
+export const OG_VERSION = 5;
 
 // Moonlit (dark-theme) values copied from src/css/tokens.css (--color-bg, --color-heading, --color-accent,
 // --color-muted). A server-rendered PNG has no CSS, so they live here; keep them in step with tokens.css.
